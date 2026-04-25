@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyderabad Civic Services Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="description" content="Accessible civic portal for Hyderabad citizens to request services and check complaint status." />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header aria-label="Site header">
+    <div class="breadcrumb" aria-label="Breadcrumb">
+      <span>You are in:</span>
+      <span id="current-section">Home</span>
+    </div>
+
+    <h1>Hyderabad Civic Services Portal</h1>
+
+    <div class="access-bar">
+      <!-- High contrast (strong white‑on‑black) -->
+      <button aria-pressed="false" id="contrast-toggle" aria-label="Toggle high contrast mode">
+        High Contrast
+      </button>
+      <!-- Only one color‑blind mode -->
+      <button aria-pressed="false" id="protanopia-toggle" aria-label="Protanopia (red‑green deficiency)">
+        Color‑Blind: Protanopia
+      </button>
+      <!-- Dyslexia‑friendly font -->
+      <button aria-pressed="false" id="dyslexia-toggle" aria-label="Toggle dyslexia‑friendly font">
+        Dyslexia‑Friendly Font
+      </button>
+      <!-- Font size -->
+      <button aria-label="Increase text size" id="font-up">A+</button>
+      <button aria-label="Decrease text size" id="font-down">A−</button>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#complaints">Complaints</a></li>
+        <li><a href="#status">Check Status</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#help">Help</a></li>
+        <li><a href="#accessibility">Accessibility</a></li>
+      </ul>
+    </nav>
+
+    <div class="voice-panel">
+      <button aria-label="Turn on voice navigation" id="voice-btn">
+        <span>🎙️ Voice Controls (for blind users)</span>
+      </button>
+      <div class="voice-status" id="voice-status" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Home -->
+    <section id="home" class="page">
+      <h2>Home</h2>
+      <p>Welcome to the <strong>Hyderabad Civic Services Portal</strong>. You can submit service requests, raise complaints, and track their status—all from one place.</p>
+      <p>Our services are available 24/7, and this portal is designed to be fully accessible for users with motor disabilities, visual impairments, and blind users who use voice control or screen readers.</p>
+      <button id="view-services" aria-label="Open services page">View Services</button>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="page hidden">
+      <h2>Common Services</h2>
+
+      <p>Select a service below to raise a request or complaint.</p>
+
+      <div class="card">
+        <h3>Water Connection & Repair</h3>
+        <p>Apply for new water connection or report leaks and low pressure issues.</p>
+        <button data-service="water">Raise Request</button>
+      </div>
+      <div class="card">
+        <h3>Road Repair</h3>
+        <p>Report potholes, damaged pavements, or broken footpaths.</p>
+        <button data-service="road">Raise Request</button>
+      </div>
+      <div class="card">
+        <h3>Garbage Collection</h3>
+        <p>Report missed garbage pickup, overflow, or uncleaned dumping zones.</p>
+        <button data-service="garbage">Raise Request</button>
+      </div>
+      <div class="card">
+        <h3>Street Lights</h3>
+        <p>Report faulty, broken, or missing street lights.</p>
+        <button data-service="streetlight">Raise Request</button>
+      </div>
+      <div class="card">
+        <h3>Drainage & Flooding</h3>
+        <p>Report blocked drains or flooding in your area.</p>
+        <button data-service="drainage">Raise Request</button>
+      </div>
+    </section>
+
+    <!-- Complaints -->
+    <section id="complaints" class="page hidden">
+      <h2>Raise a Complaint</h2>
+      <form aria-label="Complaint form" id="complaint-form">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="area">Area / Ward (e.g., Ameerpet, Gachibowli)</label>
+          <input type="text" id="area" name="area" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="type">Complaint Category</label>
+          <select id="type" name="type" required aria-required="true">
+            <option value="">Select category</option>
+            <option value="water">Water connection or repair</option>
+            <option value="road">Road repair</option>
+            <option value="garbage">Garbage collection</option>
+            <option value="streetlight">Street light issue</option>
+            <option value="drainage">Drainage / flooding</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4" required aria-required="true" placeholder="Describe your issue clearly (e.g., ‘Road has potholes near XYZ bus stop’)"></textarea>
+        </div>
+        <button type="submit">Submit Complaint</button>
+      </form>
+      <div role="alert" id="complaint-message" class="message hidden"></div>
+    </section>
+
+    <!-- Status -->
+    <section id="status" class="page hidden">
+      <h2>Check Complaint Status</h2>
+      <div class="form-group">
+        <label for="complaint-id">Complaint ID</label>
+        <input type="text" id="complaint-id" placeholder="Enter your complaint ID (e.g., HYD‑2026‑12345)" />
+      </div>
+      <button id="check-status">Check Status</button>
+      <div id="status-display" class="status-info" aria-live="polite"></div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="page hidden">
+      <h2>Frequently Asked Questions</h2>
+      <details>
+        <summary>How long does it take to resolve a complaint?</summary>
+        <p>Most complaints are processed within 3–5 working days. You can check the status using your complaint ID.</p>
+      </details>
+      <details>
+        <summary>Can someone help me fill the form?</summary>
+        <p>Yes, you can contact our helpline at 1800‑XXX‑XXXX or visit your local ward office.</p>
+      </details>
+      <details>
+        <summary>Can I submit complaints from my mobile phone?</summary>
+        <p>Yes. This portal is mobile‑friendly and works on all phones and tablets.</p>
+      </details>
+    </section>
+
+    <!-- Help (voice commands) -->
+    <section id="help" class="page hidden">
+      <h2>How to Use Voice Controls</h2>
+      <p>You can use voice commands to navigate and operate this site. Here are some examples:</p>
+      <ul>
+        <li>"Open home", "Go home"</li>
+        <li>"Open services", "Go to services"</li>
+        <li>"Open complaints", "Go to complaints"</li>
+        <li>"Open status", "Check status"</li>
+        <li>"Open faq", "Open contact", "Open help"</li>
+        <li>"Submit complaint"</li>
+        <li>"Increase font", "Decrease font", "Make font smaller"</li>
+        <li>"High contrast"</li>
+        <li>"Dyslexia on", "Dyslexia off"</li>
+        <li>"Color blind protanopia"</li>
+      </ul>
+    </section>
+
+    <!-- Accessibility Statement -->
+    <section id="accessibility" class="page hidden">
+      <h2>Accessibility Statement</h2>
+      <p>This civic portal is designed to be accessible to all users, including people with motor disabilities, visual impairments, and blind users who use keyboards, screen readers, or voice control.</p>
+      <p>Key features include:</p>
+      <ul>
+        <li>Full keyboard navigation with visible focus indication.</li>
+        <li>High‑contrast theme and resizable text.</li>
+        <li>Voice‑controlled navigation (via the browser’s speech‑recognition engine).</li>
+        <li>Dyslexia‑friendly font option.</li>
+        <li>One color‑blind mode for red‑green deficiency (protanopia).</li>
+        <li>Semantic headings, labels, and ARIA‑live announcements for forms and status updates.</li>
+      </ul>
+      <p>We follow international accessibility guidelines (WCAG 2.1 AA) and continuously improve based on user feedback.</p>
+      <p>If you experience any accessibility barrier, please contact us at:</p>
+      <ul>
+        <li>Helpline (Toll‑free, India): 1800‑XXX‑XXXX</li>
+        <li>Email: help@hyderabad.gov.in</li>
+        <li>Office: Hyderabad Municipal Corporation, XYZ Building, Hyderabad – Telangana 500001</li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="page hidden">
+      <h2>Contact Us</h2>
+      <p>For general queries and support:</p>
+      <ul>
+        <li>Helpline (Toll‑free, India): 1800‑XXX‑XXXX</li>
+        <li>Email: help@hyderabad.gov.in</li>
+        <li>Office: Hyderabad Municipal Corporation, XYZ Building, Hyderabad – Telangana 500001</li>
+      </ul>
+      <p>For urgent civil issues (e.g., flooding, road damage), call the local ward office directly or use our complaint portal.</p>
+    </section>
+  </main>
+
+  <footer aria-label="Site footer">
+    <p>
+      <a href="#accessibility">Accessibility Statement</a> |
+      <a href="#privacy">Privacy Policy</a> |
+      <a href="#help">Help (Voice Commands)</a>
+    </p>
+    <p>&copy; 2026 Hyderabad Municipal Corporation</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
